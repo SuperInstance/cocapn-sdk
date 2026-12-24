@@ -149,6 +149,14 @@ module.exports = Cocapn;
 module.exports.Cocapn = Cocapn;
 module.exports.default = instance;
 
+// `cocapn.apiKey = ...` on the required module configures the singleton used by cocapn.chat().
+for (const key of ['apiKey', 'baseURL']) {
+  Object.defineProperty(module.exports, key, {
+    get: () => instance[key],
+    set: (value) => { instance[key] = value; },
+  });
+}
+
 // Named exports
 module.exports.chat = (message, options) => instance.chat(message, options);
 module.exports.chatStream = (message, onChunk, options) => instance.chatStream(message, onChunk, options);
