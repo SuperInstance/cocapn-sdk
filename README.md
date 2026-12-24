@@ -24,17 +24,21 @@ npm install cocapn
 const cocapn = require('cocapn');
 cocapn.apiKey = process.env.COCAPN_API_KEY; // or pass { apiKey: '...' }
 
-// Chat with any model
-const response = await cocapn.chat('Explain transformers in one paragraph', {
-  model: 'deepseek-chat',
-  system: 'You are a concise teacher.'
-});
+// Chat with any model (CommonJS has no top-level await)
+(async () => {
+  const response = await cocapn.chat('Explain transformers in one paragraph', {
+    model: 'deepseek-chat',
+    system: 'You are a concise teacher.'
+  });
 
-console.log(response.text);      // "Transformers are..."
-console.log(response.cost);      // 0.000042
-console.log(response.tokens);    // { in: 15, out: 47 }
-console.log(response.provider);  // "deepseek"
+  console.log(response.text);      // "Transformers are..."
+  console.log(response.cost);      // 0.000042
+  console.log(response.tokens);    // { in: 15, out: 47 }
+  console.log(response.provider);  // "deepseek"
+})();
 ```
+
+The calls below also go inside an `async` function.
 
 ### Streaming
 
